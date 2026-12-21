@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { BrandMark } from '../components/Brand'
 import { supabase } from '../auth/supabase'
 import { friendlyAuthError } from '../auth/authMessages'
@@ -15,14 +15,23 @@ const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
  */
 export function AuthPage({
   initialMode = 'login',
+  onModeChange,
   onAuthenticated,
   onBack,
 }: {
   initialMode?: Mode
+  /** Tells the app when we switch between log in and sign up, to update the address */
+  onModeChange?: (mode: Mode) => void
   onAuthenticated: () => void
   onBack: () => void
 }) {
   const [mode, setMode] = useState<Mode>(initialMode)
+  // The back arrow can change the address from #/signup to #/login: follow it
+  useEffect(() => setMode(initialMode), [initialMode])
+  const changeMode = (next: Mode) => {
+    setMode(next)
+    onModeChange?.(next)
+  }
   const isSignup = mode === 'signup'
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
@@ -78,7 +87,7 @@ export function AuthPage({
           setFormError(friendlyAuthError({ code: 'user_already_exists' }))
         } else {
           setNotice(`Nearly there! We sent an email to ${email.trim()}. Tap the link in it, then come back here and log in. Check your spam folder if you can't see it.`)
-          setMode('login')
+          changeMode('login')
           setPassword('')
         }
       } else {
@@ -94,7 +103,7 @@ export function AuthPage({
   }
 
   function switchMode() {
-    setMode(isSignup ? 'login' : 'signup')
+    changeMode(isSignup ? 'login' : 'signup')
     setErrors({})
     setFormError('')
     setNotice('')
