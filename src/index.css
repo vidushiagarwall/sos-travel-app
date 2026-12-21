@@ -672,6 +672,15 @@ a {
   color: var(--muted);
 }
 
+.auth-notice {
+  margin: 0;
+  font-size: 14px;
+  color: var(--accent-dark);
+  background: var(--surface-2);
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+
 .auth-note {
   margin-top: 18px;
   font-size: 12px;

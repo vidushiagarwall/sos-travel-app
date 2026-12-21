@@ -1,5 +1,7 @@
 import { useState } from 'react'
 import { BrandMark } from '../components/Brand'
+import { supabase } from '../auth/supabase'
+import { friendlyAuthError } from '../auth/authMessages'
 
 type Mode = 'login' | 'signup'
 
@@ -7,8 +9,9 @@ type Mode = 'login' | 'signup'
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
 /**
- * Login and signup screens. There is no real sign-in yet: we only check the
- * email and password look right, then let you in. Real accounts come in Milestone 7.
+ * Login and signup screens. We check the email and password look right,
+ * then Supabase checks them for real. Because "Confirm email" is on in
+ * Supabase, a new account must tap the link in its email before logging in.
  */
 export function AuthPage({
   initialMode = 'login',
@@ -25,6 +28,10 @@ export function AuthPage({
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [errors, setErrors] = useState<{ name?: string; email?: string; password?: string }>({})
+  // A problem from Supabase (wrong password, no internet...) or a happy note
+  const [formError, setFormError] = useState('')
+  const [notice, setNotice] = useState('')
+  const [busy, setBusy] = useState(false)
 
   function validate() {
     const next: typeof errors = {}
@@ -37,16 +44,60 @@ export function AuthPage({
     return next
   }
 
-  function handleSubmit(e: React.FormEvent) {
+  async function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
     const next = validate()
     setErrors(next)
-    if (Object.keys(next).length === 0) onAuthenticated()
+    setFormError('')
+    setNotice('')
+    if (Object.keys(next).length > 0) return
+
+    if (!supabase) {
+      setFormError("Accounts aren't switched on in this copy of HerWay. SOS and emergency numbers still work without logging in.")
+      return
+    }
+
+    setBusy(true)
+    try {
+      if (isSignup) {
+        const { data, error } = await supabase.auth.signUp({
+          email: email.trim(),
+          password,
+          options: {
+            data: { name: name.trim() },
+            // Where the "confirm your email" link sends you back to
+            emailRedirectTo: window.location.origin + import.meta.env.BASE_URL,
+          },
+        })
+        if (error) {
+          setFormError(friendlyAuthError(error))
+        } else if (data.session) {
+          onAuthenticated() // Confirm email is off: you're in straight away
+        } else if (data.user && data.user.identities?.length === 0) {
+          // Supabase's quiet way of saying this email already has an account
+          setFormError(friendlyAuthError({ code: 'user_already_exists' }))
+        } else {
+          setNotice(`Nearly there! We sent an email to ${email.trim()}. Tap the link in it, then come back here and log in. Check your spam folder if you can't see it.`)
+          setMode('login')
+          setPassword('')
+        }
+      } else {
+        const { error } = await supabase.auth.signInWithPassword({ email: email.trim(), password })
+        if (error) setFormError(friendlyAuthError(error))
+        else onAuthenticated()
+      }
+    } catch (err) {
+      setFormError(friendlyAuthError(err as { message?: string }))
+    } finally {
+      setBusy(false)
+    }
   }
 
   function switchMode() {
     setMode(isSignup ? 'login' : 'signup')
     setErrors({})
+    setFormError('')
+    setNotice('')
   }
 
   return (
@@ -126,8 +177,19 @@ export function AuthPage({
             </label>
           )}
 
-          <button className="btn btn-primary btn-block" type="submit">
-            {isSignup ? 'Create account' : 'Log in'}
+          {formError && (
+            <p className="error" role="alert">
+              {formError}
+            </p>
+          )}
+          {notice && (
+            <p className="auth-notice" role="status">
+              {notice}
+            </p>
+          )}
+
+          <button className="btn btn-primary btn-block" type="submit" disabled={busy}>
+            {busy ? 'Please wait…' : isSignup ? 'Create account' : 'Log in'}
           </button>
         </form>
 
