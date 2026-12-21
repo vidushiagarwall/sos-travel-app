@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { NavBar, TABS } from './components/NavBar'
 import { FEATURES } from './features'
 import { Brand } from './components/Brand'
@@ -15,15 +15,18 @@ import { FamilyPage } from './pages/FamilyPage'
 import { DashboardPage } from './pages/DashboardPage'
 import { readFamilyLink } from './sharing/familyLink'
 import { useSession, displayName, logOut } from './auth/useSession'
-import { parseRoute, goTo } from './routing/routes'
+import { parseRoute, goTo, startRoute } from './routing/routes'
 
-// Where you land after logging in
+// The main page (#/main): where you land after logging in, logging out or refreshing
+const mainPage = { view: 'landing' } as const
+// Where "Open the app" takes you
 const firstPage = { view: 'app', page: TABS[0].id } as const
 
 function App() {
   // Which screen to show comes from the address (#/sos, #/login ...), so the
-  // browser's back and forward arrows move between screens.
-  const [route, setRoute] = useState(() => parseRoute(window.location.hash))
+  // browser's back and forward arrows move between screens. Refreshing starts
+  // again on the main page.
+  const [route, setRoute] = useState(() => startRoute(window.location.hash))
   // Who is logged in on this device (null if nobody, or before Supabase has looked)
   const session = useSession()
   const signedIn = session !== null
@@ -40,20 +43,9 @@ function App() {
     return () => window.removeEventListener('hashchange', onHash)
   }, [])
 
-  // The first time we find out someone is logged in (opening the site, or the
-  // confirm-email link), skip the home and login pages. Only once, so pressing
-  // back to the home page later still works. SOS addresses are never changed.
-  const movedIn = useRef(false)
-  useEffect(() => {
-    if (!session || movedIn.current) return
-    movedIn.current = true
-    if (route.view !== 'app') goTo(firstPage, { replace: true })
-  }, [session, route.view])
-
   const handleLogOut = async () => {
     await logOut()
-    movedIn.current = false
-    goTo({ view: 'landing' }, { replace: true })
+    goTo(mainPage, { replace: true })
   }
 
   if (familyInfo) return <FamilyPage info={familyInfo} />
@@ -61,8 +53,11 @@ function App() {
   if (route.view === 'landing') {
     return (
       <LandingPage
+        name={session ? displayName(session) : undefined}
         onGetStarted={() => goTo({ view: 'signup' })}
-        onLogin={() => goTo(signedIn ? firstPage : { view: 'login' })}
+        onLogin={() => goTo({ view: 'login' })}
+        onOpenApp={() => goTo(firstPage)}
+        onLogOut={handleLogOut}
         onEmergency={() => goTo({ view: 'app', page: 'sos' })}
       />
     )
@@ -73,11 +68,8 @@ function App() {
       <AuthPage
         initialMode={route.view}
         onModeChange={(mode) => goTo({ view: mode }, { replace: true })}
-        onAuthenticated={() => {
-          movedIn.current = true
-          goTo(firstPage, { replace: true })
-        }}
-        onBack={() => goTo({ view: 'landing' })}
+        onAuthenticated={() => goTo(mainPage, { replace: true })}
+        onBack={() => goTo(mainPage)}
       />
     )
   }
@@ -88,8 +80,7 @@ function App() {
   return (
     <div className="app-shell">
       <header className="app-header">
-        {/* Logged in: the logo goes to your dashboard. Logged out: to the welcome page. */}
-        <Brand onClick={() => goTo(signedIn ? firstPage : { view: 'landing' })} />
+        <Brand onClick={() => goTo(mainPage)} />
         <div className="header-right">
           {session && <span className="header-hi">Hi, {displayName(session)}</span>}
           {signedIn ? (
@@ -97,7 +88,7 @@ function App() {
               Log out
             </button>
           ) : (
-            <button className="btn btn-ghost" onClick={() => goTo({ view: 'landing' })}>
+            <button className="btn btn-ghost" onClick={() => goTo(mainPage)}>
               Home
             </button>
           )}

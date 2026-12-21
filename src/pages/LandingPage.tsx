@@ -13,14 +13,22 @@ const COUNT_WORDS = ['Zero', 'One', 'Two', 'Three', 'Four', 'Five']
 
 
 export function LandingPage({
+  name,
   onGetStarted,
   onLogin,
+  onOpenApp,
+  onLogOut,
   onEmergency,
 }: {
+  /** First name of whoever is logged in, or undefined if nobody is */
+  name?: string
   onGetStarted: () => void
   onLogin: () => void
+  onOpenApp: () => void
+  onLogOut: () => void
   onEmergency: () => void
 }) {
+  const signedIn = name !== undefined
   useReveal()
 
   const smallCards = [
@@ -65,14 +73,26 @@ export function LandingPage({
 
       <header className="landing-header">
         <Brand />
-        <nav className="landing-nav">
-          <button className="btn btn-ghost" onClick={onLogin}>
-            Log in
-          </button>
-          <button className="btn btn-primary" onClick={onGetStarted}>
-            Get started
-          </button>
-        </nav>
+        {signedIn ? (
+          <nav className="landing-nav">
+            <span className="header-hi">Hi, {name}</span>
+            <button className="btn btn-ghost" onClick={onLogOut}>
+              Log out
+            </button>
+            <button className="btn btn-primary" onClick={onOpenApp}>
+              Open the app
+            </button>
+          </nav>
+        ) : (
+          <nav className="landing-nav">
+            <button className="btn btn-ghost" onClick={onLogin}>
+              Log in
+            </button>
+            <button className="btn btn-primary" onClick={onGetStarted}>
+              Get started
+            </button>
+          </nav>
+        )}
       </header>
 
       <button className="emergency-bar" onClick={onEmergency}>
@@ -93,12 +113,20 @@ export function LandingPage({
             the trip.
           </p>
           <div className="hero-cta">
-            <button className="btn btn-primary" onClick={onGetStarted}>
-              Start for free
-            </button>
-            <button className="btn btn-ghost" onClick={onLogin}>
-              I have an account
-            </button>
+            {signedIn ? (
+              <button className="btn btn-primary" onClick={onOpenApp}>
+                Open the app
+              </button>
+            ) : (
+              <>
+                <button className="btn btn-primary" onClick={onGetStarted}>
+                  Start for free
+                </button>
+                <button className="btn btn-ghost" onClick={onLogin}>
+                  I have an account
+                </button>
+              </>
+            )}
           </div>
           <p className="hero-trust">
             <IconShield style={{ width: 18, height: 18 }} />
@@ -170,7 +198,7 @@ export function LandingPage({
       <section className="cta-band reveal">
         <h2>Your next trip is waiting.</h2>
         <p>Set it up now, before you need it.</p>
-        <button className="btn btn-primary" onClick={onGetStarted}>
+        <button className="btn btn-primary" onClick={signedIn ? onOpenApp : onGetStarted}>
           Let's go
         </button>
       </section>

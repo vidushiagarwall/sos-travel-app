@@ -5,6 +5,7 @@ describe('parseRoute', () => {
   it('opens the home page with no address', () => {
     expect(parseRoute('')).toEqual({ view: 'landing' })
     expect(parseRoute('#/')).toEqual({ view: 'landing' })
+    expect(parseRoute('#/main')).toEqual({ view: 'landing' })
   })
 
   it('opens login and sign up', () => {
@@ -32,7 +33,7 @@ describe('parseRoute', () => {
 
   it('turns routes back into addresses', () => {
     expect(routeToHash({ view: 'app', page: 'sos' })).toBe('#/sos')
-    expect(routeToHash({ view: 'landing' })).toBe('#/')
+    expect(routeToHash({ view: 'landing' })).toBe('#/main')
     expect(routeToHash({ view: 'login' })).toBe('#/login')
   })
 })
