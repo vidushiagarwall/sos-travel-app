@@ -88,7 +88,8 @@ function App() {
   return (
     <div className="app-shell">
       <header className="app-header">
-        <Brand onClick={() => goTo({ view: 'landing' })} />
+        {/* Logged in: the logo goes to your dashboard. Logged out: to the welcome page. */}
+        <Brand onClick={() => goTo(signedIn ? firstPage : { view: 'landing' })} />
         <div className="header-right">
           {session && <span className="header-hi">Hi, {displayName(session)}</span>}
           {signedIn ? (
