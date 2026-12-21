@@ -2,6 +2,8 @@
 
 These are shown on the site in the "What's coming" section (src/components/WhatsComing.tsx).
 
+Fully built and taken off "What's coming" (21 Dec 2026): 3 (SOS message), 5 (log in) and 8 (guide for family back home).
+
 1. A country safety guide: type where you're travelling and get one page for that country, with emergency numbers, women's helplines, the nearest Indian embassy, scams and safety tips.
 2. Emergency numbers for every country: tap to call, available offline.
 3. SOS message: one tap sends your live location to your contacts.

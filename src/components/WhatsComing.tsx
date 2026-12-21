@@ -1,6 +1,7 @@
 import { useState } from 'react'
 
-// The Must have list from Milestone 1. Keep this in sync with docs/research/must-haves.md
+// The Must have list from Milestone 1, minus what's fully built.
+// Keep this in sync with docs/research/must-haves.md
 const COMING = [
   {
     icon: '🧭',
@@ -13,19 +14,9 @@ const COMING = [
     text: "The right numbers for every country. Tap one to call it, and they still work when you're offline.",
   },
   {
-    icon: '🆘',
-    name: 'SOS message',
-    text: 'One tap sends your live location to your emergency contacts.',
-  },
-  {
     icon: '📴',
     name: 'Offline mode',
     text: 'Key emergency phrases and maps saved on your phone, for places where the signal or wifi is patchy.',
-  },
-  {
-    icon: '🔐',
-    name: 'Your own login',
-    text: 'Sign in to your own account so your details are saved and waiting for you every time you come back.',
   },
   {
     icon: '👭',
@@ -36,11 +27,6 @@ const COMING = [
     icon: '⏱️',
     name: 'Check in timer',
     text: "Pick a time to check in by. If you don't, HerWay lets your emergency contact know.",
-  },
-  {
-    icon: '🏡',
-    name: 'Guide for family back home',
-    text: "When you share your trip, your family gets a page on what to do if they can't reach you. Local emergency numbers, the embassy and your hotel details.",
   },
   {
     icon: '✈️',
