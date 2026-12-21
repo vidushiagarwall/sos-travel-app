@@ -214,7 +214,7 @@ export function AuthPage({
         </p>
 
         <p className="auth-note">
-          🔒 Accounts are coming soon. Your contacts stay on this phone for now.
+          🔒 Your contacts stay on this phone for now. Saving them to your account is coming next.
         </p>
       </div>
     </div>

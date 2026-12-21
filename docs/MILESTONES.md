@@ -155,11 +155,13 @@ Today any email gets you into the app. Now sign-in becomes real.
 
 **Deliverables**
 
-- [ ] Sign up and log in with email, using Supabase (free)
-- [ ] Wrong password shows a clear message
-- [ ] Stays logged in after refreshing the page, and log out works
-- [ ] The "Secure sign-in is coming soon" note is removed
-- [ ] The country guides still work without logging in
+- [x] Sign up and log in with email, using Supabase (free)
+- [x] Wrong password shows a clear message
+- [x] Stays logged in after refreshing the page, and log out works
+- [x] The "Secure sign-in is coming soon" note is removed
+- [ ] The country guides still work without logging in (SOS and emergency numbers already work without login; the country guides themselves come in Milestone 5)
+
+Notes (21 Dec 2026): "Confirm email" is on in Supabase. Its built-in email only reaches people on the Supabase team, so Tamanna won't get a confirmation email until custom email (SMTP) is set up or the switch is turned off. Refreshing, logging in and logging out all go to the main page (#/main).
 
 **Test**
 
