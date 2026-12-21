@@ -248,6 +248,21 @@ a {
   min-height: 100svh;
 }
 
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.header-hi {
+  font-size: 14px;
+  color: var(--muted);
+  max-width: 40vw;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .app-header {
   position: sticky;
   top: 0;
