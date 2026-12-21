@@ -12,6 +12,7 @@ import { SafetyInfoPage } from './pages/SafetyInfoPage'
 import { EmergencyNumbersPage } from './pages/EmergencyNumbersPage'
 import { ShowScreenPage } from './pages/ShowScreenPage'
 import { FamilyPage } from './pages/FamilyPage'
+import { DashboardPage } from './pages/DashboardPage'
 import { readFamilyLink } from './sharing/familyLink'
 import { useSession, displayName, logOut } from './auth/useSession'
 import { parseRoute, goTo } from './routing/routes'
@@ -102,6 +103,9 @@ function App() {
         </div>
       </header>
       <main className="app-main">
+        {page === 'home' && (
+          <DashboardPage name={session ? displayName(session) : undefined} onOpen={openPage} />
+        )}
         {page === 'map' && FEATURES.nearbySafety && <MapPage />}
         {page === 'sos' && <SOSPage onOpenContacts={() => openPage('contacts')} />}
         {page === 'numbers' && <EmergencyNumbersPage />}

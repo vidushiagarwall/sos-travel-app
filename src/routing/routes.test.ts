@@ -17,6 +17,10 @@ describe('parseRoute', () => {
     expect(parseRoute('#/numbers/')).toEqual({ view: 'app', page: 'numbers' })
   })
 
+  it('opens the dashboard', () => {
+    expect(parseRoute('#/home')).toEqual({ view: 'app', page: 'home' })
+  })
+
   it('treats unknown or hidden pages as the home page', () => {
     expect(parseRoute('#/nope')).toEqual({ view: 'landing' })
     expect(parseRoute('#/map')).toEqual({ view: 'landing' }) // map is switched off

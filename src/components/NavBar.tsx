@@ -1,9 +1,10 @@
-import { IconMap, IconSOS, IconUsers, IconRoute, IconInfo, IconPhone, IconCard } from './icons'
+import { IconHome, IconMap, IconSOS, IconUsers, IconRoute, IconInfo, IconPhone, IconCard } from './icons'
 import { FEATURES } from '../features'
 
-export type Page = 'map' | 'sos' | 'numbers' | 'show' | 'contacts' | 'trips' | 'safety'
+export type Page = 'home' | 'map' | 'sos' | 'numbers' | 'show' | 'contacts' | 'trips' | 'safety'
 
 const ALL_TABS: { id: Page; label: string; Icon: typeof IconMap }[] = [
+  { id: 'home', label: 'Home', Icon: IconHome },
   { id: 'map', label: 'Map', Icon: IconMap },
   { id: 'sos', label: 'SOS', Icon: IconSOS },
   { id: 'numbers', label: 'Numbers', Icon: IconPhone },
