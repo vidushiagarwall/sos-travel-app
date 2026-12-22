@@ -156,7 +156,7 @@ export function LandingPage({
         <div className="bento" style={{ '--cols': bentoCols } as React.CSSProperties}>
           <article className="feature feature-big">
             <h3>SOS in one tap</h3>
-            <p>Your live location and a help message go straight to your people.</p>
+            <p>Your location and a help message, ready to send in a few taps.</p>
             <PracticeSOS />
           </article>
           {smallCards}
