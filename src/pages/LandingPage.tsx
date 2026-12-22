@@ -163,6 +163,24 @@ export function LandingPage({
         </div>
       </section>
 
+      <section className="section reveal" id="different">
+        <div className="section-head">
+          <h2>How HerWay is different</h2>
+          <p>There are lots of safety apps out there. Here's why we built another one.</p>
+        </div>
+        <div className="steps">
+          <Step
+            title="Everything in one place"
+            body="Most safety apps do one thing. Some alert your people, others tell you about places. HerWay does both: an SOS for your contacts, the local emergency numbers and, soon, safety info for where you're going."
+          />
+          <Step title="Free, all of it" body="Nothing to download and no paid plan. Just open the link." />
+          <Step
+            title="Made for women who travel"
+            body="HerWay is built only to help women feel safe and travel safely, wherever the trip takes them."
+          />
+        </div>
+      </section>
+
       <section className="section coming reveal" id="whats-coming">
         <div className="section-head">
           <span className="chip coming-tag">Coming soon</span>

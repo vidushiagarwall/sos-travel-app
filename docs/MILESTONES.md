@@ -59,7 +59,7 @@ Find out what already exists, so HerWay does something better or different.
 - [x] For each one: what it does, who it is for, which countries it covers, free or paid, what it does well, what is missing
 - [x] A comparison table in docs/research/competitors.md
 - [x] Your answer in 3 lines: what will HerWay do that none of them do well?
-- [ ] A "How HerWay is different" section on the link
+- [x] A "How HerWay is different" section on the link
 
 **Test**
 
