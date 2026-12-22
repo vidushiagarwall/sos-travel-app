@@ -15,11 +15,11 @@ Last checked: 22 December 2026. Prices are from the US App Store unless it says 
 | 112 India | Government SOS to the state control room and your contacts | Anyone in India | India only | Free | Connects straight to real police and ambulance | India only |
 | Himmat Plus | Delhi Police SOS, plus QR check of taxi and auto drivers | Women in Delhi | Delhi only | Free | Driver check with a QR code | Delhi only, few people use it |
 
-## My answer in 3 lines (DRAFT: rewrite this in your own words)
+## What will HerWay do that none of them do well? (my answer in 3 lines)
 
-1. The apps that help you in danger (bSafe, Noonlight, 112 India, Himmat) either only alert your contacts or only work in one country.
-2. The apps that know about places (GeoSure, Safetipin, TripWhistle) give information but can't help you send an SOS.
-3. HerWay puts both in one free link, made for a woman travelling solo: checked local numbers and safety info for the country she's in, plus an SOS and trip plan for her people back home.
+1. **HerWay brings everything together in one place.** Other apps do only one thing: bSafe and Noonlight alert people, GeoSure and Safetipin give information about places. HerWay helps you get an SOS to your contacts and the local emergency numbers, and gives you safety information about where you're going.
+2. **Every feature of HerWay is free.** There's nothing to download and no paid plan, unlike bSafe, Life360, Noonlight and GeoSure. You just open the link.
+3. **HerWay is made only to help women feel safe and travel safely,** wherever they go. Many of the others work in only one country (Noonlight in the US, 112 India in India, Himmat in Delhi). Every number and tip on HerWay shows where it came from and when it was last checked.
 
 ---
 
