@@ -89,6 +89,7 @@ export function FamilyLinkMaker({ contacts }: { contacts: TrustedContact[] }) {
               </option>
             ))}
           </select>
+          <small className="muted">More places coming soon.</small>
         </label>
         <label className="field">
           <span>Hotel name</span>
