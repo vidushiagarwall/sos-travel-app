@@ -55,9 +55,9 @@ Find out what already exists, so HerWay does something better or different.
 
 **Deliverables**
 
-- [ ] At least 8 apps or websites studied: women's safety apps, travel safety apps and emergency apps. Starting points: bSafe, Life360, Noonlight, GeoSure, Safetipin, TripWhistle, 112 India, Himmat Plus.
-- [ ] For each one: what it does, who it is for, which countries it covers, free or paid, what it does well, what is missing
-- [ ] A comparison table in docs/research/competitors.md
+- [x] At least 8 apps or websites studied: women's safety apps, travel safety apps and emergency apps. Starting points: bSafe, Life360, Noonlight, GeoSure, Safetipin, TripWhistle, 112 India, Himmat Plus.
+- [x] For each one: what it does, who it is for, which countries it covers, free or paid, what it does well, what is missing
+- [x] A comparison table in docs/research/competitors.md
 - [ ] Your answer in 3 lines: what will HerWay do that none of them do well?
 - [ ] A "How HerWay is different" section on the link
 
