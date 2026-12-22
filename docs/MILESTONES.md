@@ -35,9 +35,9 @@ Before building anything, write down what you want HerWay to be.
 **Deliverables**
 
 - [ ] A Word document listing everything you want on the website, shared with Tamanna as a link for review
-- [ ] For each item: what it is, who it helps, and why it matters
-- [ ] Mark each item as Must have, Nice to have or Later
-- [ ] Your research questions written down (answered in Milestones 2 to 4):
+- [x] For each item: what it is, who it helps, and why it matters
+- [x] Mark each item as Must have, Nice to have or Later
+- [x] Your research questions written down (answered in Milestones 2 to 4):
     - What competitor apps already do this?
     - Is there a public database of unsafe places to travel?
     - Is there a database of helpline numbers for every country?
